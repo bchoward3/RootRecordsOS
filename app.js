@@ -1315,6 +1315,36 @@ async function openFeaturePanel(grave) {
       </div>`)
     .join('') || '<p style="color:var(--brown);font-size:12px;">No details recorded.</p>';
 
+  // Biography. The slot is appended now, synchronously, so it keeps its
+  // place above the spouse block no matter which fetch returns first.
+  const bioSlot = document.createElement('div');
+  document.getElementById('fp-body').appendChild(bioSlot);
+  if (grave.person_id && navigator.onLine) {
+    sb.from('persons').select('biography').eq('id', grave.person_id).single()
+      .then(({ data }) => {
+        if (!data || !data.biography || editingGrave !== grave) return;
+        const ph = document.getElementById('fp-body').querySelector('p');
+        if (ph) ph.remove();
+        const label = document.createElement('div');
+        label.className = 'fp-field-label';
+        label.textContent = 'Biography';
+        const body = document.createElement('div');
+        // Clamped, because a full life story would push the photos,
+        // documents and action buttons off the panel.
+        body.className = 'fp-biography clamped';
+        body.textContent = data.biography;
+        body.title = 'Tap to expand';
+        body.addEventListener('click', () => {
+          body.classList.toggle('clamped');
+          body.title = body.classList.contains('clamped') ? 'Tap to expand' : 'Tap to collapse';
+        });
+        bioSlot.className = 'fp-field';
+        bioSlot.appendChild(label);
+        bioSlot.appendChild(body);
+      })
+      .catch(e => console.warn('Biography load failed:', e));
+  }
+
   // Spouses. Read from BOTH sides of the marriages table — a marriage
   // entered from the spouse's record sits in person_b_id and would be
   // invisible here if only person_a_id were queried.
@@ -1529,6 +1559,7 @@ function openEditPanel(grave) {
     }
   }
 
+  loadBiography(grave);
   // Marriages and attachments both save on their own, independently of
   // the panel's Save Changes button.
   renderEditMarriages(grave);
@@ -2129,6 +2160,45 @@ document.getElementById('open-link-panel').addEventListener('click', () => {
 document.getElementById('link-close').addEventListener('click', () => closePanel('link-panel'));
 
 // ══════════════════════════════════════════
+// BIOGRAPHY
+// ══════════════════════════════════════════
+// The life story lives on persons, not graves, for two reasons. It is a
+// fact about the person rather than the burial site — a reinterred grave
+// is a new location, not a new life. And graves ride in the
+// get_graves_geojson payload that loadGraves() pulls in full on every map
+// refresh and after every save; a few hundred biographies in there would
+// make the map slower to open with each one written, on exactly the rural
+// connection where that hurts most. Fetched on demand instead, it costs
+// nothing until a record is opened.
+
+async function loadBiography(grave) {
+  const ta = document.getElementById('ep-biography');
+  const status = document.getElementById('ep-bio-status');
+  ta.value = '';
+  status.textContent = '';
+  ta.disabled = false;
+
+  if (!grave.person_id) {
+    ta.disabled = true;
+    status.textContent = 'This grave has no linked person record, so there is nowhere to attach a biography.';
+    return;
+  }
+  if (!navigator.onLine) {
+    ta.disabled = true;
+    status.textContent = 'Offline — the biography could not be loaded, so it is locked to avoid overwriting it with a blank.';
+    return;
+  }
+  const { data, error } = await sb.from('persons')
+    .select('biography').eq('id', grave.person_id).single();
+  if (error) {
+    ta.disabled = true;
+    status.textContent = 'Could not load the biography: ' + error.message;
+    return;
+  }
+  ta.value = (data && data.biography) || '';
+}
+
+// ══════════════════════════════════════════
 // MARRIAGES — EDIT PANEL
 // ══════════════════════════════════════════
 // Each marriage is its own row in its own table, so these save and delete
@@ -2461,6 +2531,11 @@ document.getElementById('edit-save').addEventListener('click', async () => {
       father: updates.father, mother: updates.mother,
       father_id: RRPicker.value(document.getElementById('ep-father')).id,
       mother_id: RRPicker.value(document.getElementById('ep-mother')).id,
+      // A disabled box means the biography never loaded, so whatever is in
+      // it is not the stored text and must not be written back over it.
+      ...(document.getElementById('ep-biography').disabled
+        ? {}
+        : { biography: document.getElementById('ep-biography').value.trim() || null }),
     }).eq('id', editingGrave.person_id);
   }
 

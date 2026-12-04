@@ -148,6 +148,19 @@ textarea.rr-input { min-height: 80px; resize: vertical; }
 .fp-field-value { font-size: 11px; color: var(--dark-brown); }
 /*Marriage notes — indented under their spouse, clamped so a long note
   does not push the attachment list off the panel. Click toggles.*/
+/*Biography — prose, so it gets more line height than the field values and
+  a clamp so a long life story does not bury the photos and buttons below.*/
+.fp-biography {
+  font-size: 11px; color: var(--dark-brown); line-height: 1.6;
+  white-space: pre-wrap; cursor: pointer;
+}
+.fp-biography.clamped {
+  display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+/*Long-form entry, so it opens tall rather than at the one-line default*/
+#ep-biography { min-height: 180px; line-height: 1.6; }
+
 .fp-marriage-note {
   font-size: 10px; color: var(--brown); line-height: 1.45;
   padding-left: 10px; margin: 1px 0 4px;
