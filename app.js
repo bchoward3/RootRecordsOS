@@ -2023,6 +2023,93 @@ document.getElementById('pedigree-gens').addEventListener('change', () => {
 });
 
 // ══════════════════════════════════════════
+// EXPORT
+// ══════════════════════════════════════════
+// Geometry comes from currentGraves, because the RPC returns a location
+// this app can already parse; the graves table returns PostGIS geography
+// in a form parseLocation does not read. Attributes come from the table,
+// because the RPC may not carry every column. Merging the two means the
+// export can never place a grave somewhere the map does not.
+//
+// currentGraves is always the full set — the Filter panel narrows what
+// renderGraves draws, not what is loaded — so an export cannot silently
+// ship a subset of the records.
+
+async function exportGeoJSON() {
+  const btn = document.getElementById('export-geojson');
+  const status = document.getElementById('export-status');
+
+  function say(msg, isError) {
+    status.textContent = msg || '';
+    status.style.color = isError ? 'var(--red)' : 'var(--brown)';
+  }
+
+  if (!navigator.onLine) {
+    say('Offline. An export needs a connection — biographies and parent links are not held on this device.', true);
+    return;
+  }
+  if (!currentGraves.length) {
+    say('No records loaded.', true);
+    return;
+  }
+
+  btn.disabled = true;
+  const label = btn.textContent;
+  btn.textContent = 'Building…';
+  say('');
+
+  try {
+    const [graveRes, personRes] = await Promise.all([
+      sb.from('graves').select('*'),
+      sb.from('persons').select('id, person_number, maiden_name, gender, father_id, mother_id, biography')
+    ]);
+    if (graveRes.error) throw graveRes.error;
+    if (personRes.error) throw personRes.error;
+
+    const extraById = {};
+    (graveRes.data || []).forEach(r => { extraById[r.id] = r; });
+
+    // currentGraves wins on every key it holds — crucially location, which
+    // it carries in the parseable form.
+    const merged = currentGraves.map(g => Object.assign({}, extraById[g.id] || {}, g));
+
+    const personsById = {};
+    (personRes.data || []).forEach(p => { personsById[p.id] = p; });
+
+    const result = RRExport.buildGeoJSON(merged, personsById, parseLocation);
+    if (!result.exported) {
+      say('Nothing to export — no record has a usable location.', true);
+      return;
+    }
+
+    const text = JSON.stringify(result.geojson, null, 2);
+    const name = `rootrecords-graves-${RRExport.stamp()}.geojson`;
+    RRExport.download(name, text);
+
+    // Size is worth stating: a few hundred biographies make this large, and
+    // the person handing the file to someone else should know before they
+    // try to email it.
+    let msg = `✓ ${result.exported} record${result.exported === 1 ? '' : 's'} — ` +
+              `${RRExport.describeSize(text.length)}`;
+    if (result.skipped.length) {
+      // Named, not counted. A record missing from an export someone else
+      // will analyse is exactly the kind of silent gap worth shouting about.
+      msg += `\n⚠ Skipped, no usable location: ${result.skipped.join(', ')}`;
+    }
+    say(msg, result.skipped.length > 0);
+
+  } catch (e) {
+    console.error('[export] failed:', e);
+    say('Export failed: ' + e.message, true);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = label;
+  }
+}
+
+document.getElementById('export-geojson').addEventListener('click', exportGeoJSON);
+
+// ══════════════════════════════════════════
 // UNLINKED SPOUSES
 // ══════════════════════════════════════════
 // Field capture writes spouse names as text, because the spouse usually

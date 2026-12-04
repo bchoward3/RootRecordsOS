@@ -49,6 +49,9 @@
   <!-- Generational drift -->
   <script src="generations.js"></script>
 
+  <!-- Data export -->
+  <script src="export.js"></script>
+
   <!-- App styles -->
   <link rel="stylesheet" href="styles.css"/>
 </head>
@@ -558,6 +561,13 @@
         Dense, but useful for spotting clusters.
       </div>
       <button class="rr-btn secondary" id="btn-web">⬡ Family Web</button>
+      <div style="font-size:11px;color:var(--brown);line-height:1.5;margin:10px 0 8px;">
+        Download every grave as GeoJSON — points with names, dates, parent
+        links, notes and biographies. Opens in ArcGIS Pro, QGIS, or anything
+        else that reads GIS data. Attachments are not included.
+      </div>
+      <button class="rr-btn secondary" id="export-geojson">⬇ Export GeoJSON</button>
+      <div id="export-status" style="font-size:11px;color:var(--brown);margin-top:4px;min-height:16px;line-height:1.5;"></div>
     </div>
 
     <!-- AGPL section 13: anyone using this over a network must be offered

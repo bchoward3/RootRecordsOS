@@ -482,6 +482,9 @@ audio { accent-color: var(--dark-brown); width: 100%; }
   border-top: 1px solid var(--sepia); padding-top: 10px;
 }
 .gen-note { font-size: 10px; color: var(--brown); line-height: 1.5; margin-top: 4px; }
+/*The export status reports skipped records on their own line, so the
+  newline has to survive rather than collapsing into the sentence above.*/
+#export-status { white-space: pre-line; }
 body.theme-night .gen-opt { background: #23201a; }
 
 .fp-photo { cursor: zoom-in; }
