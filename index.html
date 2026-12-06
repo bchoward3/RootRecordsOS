@@ -360,7 +360,7 @@
       <p style="font-size:13px;color:var(--dark-brown);margin-bottom:12px;">Confirm or set the grave location.</p>
 
       <!-- GPS locate button -->
-      <button class="rr-btn" id="gps-locate-btn" style="background:#2d5a2d;margin-bottom:8px;">📍 Use My GPS Location</button>
+      <button class="rr-btn" id="gps-locate-btn" style="background:var(--go);color:var(--go-text);margin-bottom:8px;">📍 Use My GPS Location</button>
       <div id="gps-status" style="font-size:11px;color:var(--brown);margin-bottom:8px;min-height:18px;"></div>
 
       <label class="rr-label">Or select existing cemetery</label>
@@ -412,7 +412,7 @@
         <button class="rr-btn secondary" id="step3-back" style="flex:1;">← Back</button>
         <button class="rr-btn" id="save-grave" style="flex:2;">Save Record</button>
       </div>
-      <button class="rr-btn" id="save-add-another" style="background:#2d5a2d;margin-top:8px;">＋ Save &amp; Add Another</button>
+      <button class="rr-btn" id="save-add-another" style="background:var(--go);color:var(--go-text);margin-top:8px;">＋ Save &amp; Add Another</button>
       <div style="font-size:10px;color:var(--brown);margin-top:6px;line-height:1.4;">Keeps the cemetery, county, and state. You'll set a new location for each grave.</div>
     </div>
   </div>
@@ -444,7 +444,7 @@
           <div class="pill-row" id="descendant-pills"></div>
         </div>
       </div>
-      <div id="web-legend" style="display:none;margin-top:12px;padding:10px;background:#f9f5ee;border:1px solid var(--sepia);border-radius:4px;">
+      <div id="web-legend" style="display:none;margin-top:12px;padding:10px;background:var(--surface-alt);border:1px solid var(--sepia);border-radius:4px;">
         <div style="font-size:9px;color:var(--brown);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;font-weight:bold;">Generation Key</div>
         <div style="font-size:9px;color:var(--brown);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:3px;">Ancestors</div>
         <div class="legend-row"><div class="legend-line" style="background:rgb(120,0,0);"></div>Gen 1 — Parents</div>
@@ -518,7 +518,7 @@
       <p style="font-size:11px;color:var(--brown);line-height:1.5;margin-bottom:10px;">
         Zoom to your fieldwork area, then download map tiles so the map works without cell service.
       </p>
-      <p style="font-size:11px;color:var(--dark-brown);line-height:1.5;margin-bottom:10px;padding:8px 10px;background:#f9f5ee;border-left:3px solid var(--sepia);border-radius:3px;">
+      <p style="font-size:11px;color:var(--dark-brown);line-height:1.5;margin-bottom:10px;padding:8px 10px;background:var(--surface-alt);border-left:3px solid var(--sepia);border-radius:3px;">
         <strong>Tip:</strong> USGS Topo is the recommended basemap for offline use. Tiles download from whichever basemap is currently active.
       </p>
 
@@ -529,14 +529,14 @@
         <option value="16">Maximum — individual graves (~120MB)</option>
       </select>
 
-      <button class="rr-btn" id="download-tiles-btn" style="background:#2d5a2d;margin-top:10px;">
+      <button class="rr-btn" id="download-tiles-btn" style="background:var(--go);color:var(--go-text);margin-top:10px;">
         ⬇ Save Map for Offline
       </button>
 
       <!-- Progress -->
       <div id="tile-progress-wrap" style="display:none;margin-top:10px;">
         <div style="background:#e8e0d0;border-radius:4px;height:8px;overflow:hidden;">
-          <div id="tile-progress-bar" style="background:#2d5a2d;height:100%;width:0%;transition:width 0.3s;"></div>
+          <div id="tile-progress-bar" style="background:var(--go);height:100%;width:0%;transition:width 0.3s;"></div>
         </div>
         <div id="tile-progress-text" style="font-size:11px;color:var(--brown);margin-top:6px;text-align:center;"></div>
         <button class="rr-btn secondary" id="cancel-download-btn" style="margin-top:6px;">Cancel</button>

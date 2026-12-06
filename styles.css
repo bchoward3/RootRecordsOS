@@ -19,6 +19,19 @@
   --surface:       #ffffff;  /* buttons, inputs, dropdowns, popovers */
   --surface-alt:   #f9f5ee;  /* recessed strips inside a panel */
   --surface-hover: #f0e8d8;
+
+  /*Panel header bars. These were `background: var(--dark-brown);
+    color: var(--cream)`, which inverts in Night: there --dark-brown is a
+    light tan and --cream is only slightly darker, so every header bar
+    turned into light-on-light. Chrome is always dark, text always light.*/
+  --chrome:        #2c1a0e;
+  --chrome-text:   #e8d5b0;
+
+  /*The "go" green (Navigate, Save & Add Another, Save Map for Offline).
+    Same problem in reverse: #2d5a2d was hardcoded in six places and
+    three of them paired it with var(--parchment), which is dark in Night.*/
+  --go:            #2d5a2d;
+  --go-text:       #f5efe0;
 }
 
 html, body { height: 100%; font-family: 'Georgia', serif; background: var(--ink); color: var(--parchment); overflow: hidden; }
@@ -89,7 +102,7 @@ html, body { height: 100%; font-family: 'Georgia', serif; background: var(--ink)
 }
 .panel.open { display: block; transform: translateY(0); }
 .panel-header {
-  background: var(--dark-brown); color: var(--cream);
+  background: var(--chrome); color: var(--chrome-text);
   padding: 12px 16px; border-radius: 8px 8px 0 0;
   display: flex; justify-content: space-between; align-items: center;
   position: sticky; top: 0; z-index: 10;
@@ -141,7 +154,7 @@ textarea.rr-input { min-height: 80px; resize: vertical; }
   min-height: 150px;
 }
 .fp-header {
-  background: var(--dark-brown); color: var(--cream);
+  background: var(--chrome); color: var(--chrome-text);
   padding: 8px 12px; border-radius: 8px 8px 0 0;
   display: flex; justify-content: space-between; align-items: center;
   position: sticky; top: 0; cursor: grab;
@@ -348,8 +361,8 @@ audio { accent-color: var(--dark-brown); width: 100%; }
 /*Navigate button (spans full row under the other four)*/
 #fp-navigate {
   grid-column: 1 / -1;
-  background: #2d5a2d;
-  color: var(--cream);
+  background: var(--go);
+  color: var(--go-text);
   letter-spacing: 0.5px;
 }
 #fp-navigate:disabled { opacity: 0.6; }
@@ -633,7 +646,7 @@ audio { accent-color: var(--dark-brown); width: 100%; }
 #nav-panel.open { display: block; }
 #nav-header {
   position: sticky; top: 0;
-  background: var(--dark-brown); color: var(--cream);
+  background: var(--chrome); color: var(--chrome-text);
   padding: 8px 12px;
   border-radius: 8px 8px 0 0;
   display: flex; align-items: center; justify-content: space-between;
@@ -768,6 +781,10 @@ body.theme-day {
   --dark-brown: #000000;
   --mid:        #222222;
   --red:        #b00000;
+  --chrome:      #000000;
+  --chrome-text: #ffffff;
+  --go:          #1c441c;  /* darker for sun legibility against white text */
+  --go-text:     #ffffff;
 }
 body.theme-day .fp-field-value,
 body.theme-day .browse-item,
@@ -801,6 +818,10 @@ body.theme-night {
   --surface:       #1e1a15;
   --surface-alt:   #23201a;
   --surface-hover: #2e2a22;
+  --chrome:        #17130e;
+  --chrome-text:   #c9bda6;
+  --go:            #1d3a1d;
+  --go-text:       #8fc08f;
 }
 body.theme-night #map { filter: brightness(0.72) contrast(1.05); }
 /*Semantic tints keep their meaning but not their brightness.*/
@@ -811,6 +832,7 @@ body.theme-night #nav-offroad    { background: #2e2318; color: #e0a868; }
 body.theme-night .rel-node.shared { background: #322b20; }
 body.theme-night .rel-node.you    { background: #1f2a1f; }
 body.theme-night .gen-pill.selected { background: #2e1d1d; }
+body.theme-night .rr-picker-badge.linked { color: #8fc08f; }
 body.theme-night .att-delete:hover  { background: #2e1d1d; }
 body.theme-night .ped-box.clickable:hover rect { fill: #322b20; }
 body.theme-night .grave-tooltip {
@@ -878,7 +900,7 @@ body.theme-night .grave-tooltip.selected { color: #e8a87c !important; }
 #queue-panel.open { display: block; }
 #queue-header {
   position: sticky; top: 0;
-  background: var(--dark-brown); color: var(--cream);
+  background: var(--chrome); color: var(--chrome-text);
   padding: 8px 12px; border-radius: 8px 8px 0 0;
   display: flex; align-items: center; justify-content: space-between;
   font-size: 12px; letter-spacing: 0.5px;
@@ -958,7 +980,7 @@ body.theme-night .grave-tooltip.selected { color: #e8a87c !important; }
 #nav-walk-btn {
   display: none;
   width: 100%; margin-top: 8px; padding: 12px;
-  background: #2d5a2d; color: var(--parchment);
+  background: var(--go); color: var(--go-text);
   border: none; border-radius: 4px;
   font-family: 'Georgia', serif; font-size: 13px; letter-spacing: 0.5px;
   cursor: pointer; min-height: 44px;
@@ -1021,7 +1043,7 @@ body.theme-night .grave-tooltip.selected { color: #e8a87c !important; }
 #anchor-panel.open, #relate-panel.open { display: block; }
 .rel-header {
   position: sticky; top: 0; z-index: 2;
-  background: var(--dark-brown); color: var(--cream);
+  background: var(--chrome); color: var(--chrome-text);
   padding: 9px 12px; border-radius: 8px 8px 0 0;
   display: flex; align-items: center; justify-content: space-between;
   font-size: 13px; letter-spacing: 0.5px;
@@ -1053,7 +1075,7 @@ body.theme-night .grave-tooltip.selected { color: #e8a87c !important; }
 }
 #pedigree-panel.open { display: flex; flex-direction: column; }
 .ped-header {
-  background: var(--dark-brown); color: var(--cream);
+  background: var(--chrome); color: var(--chrome-text);
   padding: 9px 12px; border-radius: 8px 8px 0 0;
   display: flex; align-items: center; gap: 8px;
   font-size: 13px; letter-spacing: 0.5px; flex: 0 0 auto;
@@ -1150,8 +1172,8 @@ body.theme-night .grave-tooltip.selected { color: #e8a87c !important; }
 /* ── How am I related? (full row, under Navigate) ── */
 #fp-relate {
   grid-column: 1 / -1;
-  background: var(--dark-brown);
-  color: var(--cream);
+  background: var(--chrome);
+  color: var(--chrome-text);
   letter-spacing: 0.5px;
 }
 /* Read-only, so guests keep it alongside Trace and Navigate. */
@@ -1161,8 +1183,8 @@ body.theme-night .grave-tooltip.selected { color: #e8a87c !important; }
    reads as a different class of control than the two above it. */
 #fp-pedigree {
   grid-column: 1 / -1;
-  background: var(--dark-brown);
-  color: var(--cream);
+  background: var(--chrome);
+  color: var(--chrome-text);
   letter-spacing: 0.5px;
 }
 
