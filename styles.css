@@ -255,6 +255,7 @@ textarea.rr-input { min-height: 80px; resize: vertical; }
   font-size: 18px; cursor: pointer; z-index: 400;
   display: flex; align-items: center; justify-content: center;
   box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  color: var(--dark-brown); font-family: 'Georgia', serif;
 }
 
 /*Basemap gallery*/
@@ -265,6 +266,7 @@ textarea.rr-input { min-height: 80px; resize: vertical; }
   font-size: 16px; cursor: pointer; z-index: 400;
   display: flex; align-items: center; justify-content: center;
   box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  color: var(--dark-brown); font-family: 'Georgia', serif;
 }
 #basemap-panel {
   position: fixed; right: 12px; bottom: calc(188px + var(--safe-bot));
@@ -307,6 +309,7 @@ textarea.rr-input { min-height: 80px; resize: vertical; }
   font-size: 18px; cursor: pointer; z-index: 400;
   display: flex; align-items: center; justify-content: center;
   box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  color: var(--dark-brown); font-family: 'Georgia', serif;
 }
 
 /*Audio recording*/
@@ -707,8 +710,9 @@ audio { accent-color: var(--dark-brown); width: 100%; }
   font-size: 17px; cursor: pointer; z-index: 400;
   display: flex; align-items: center; justify-content: center;
   box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  color: var(--dark-brown); font-family: 'Georgia', serif;
 }
-#geo-btn.active { background: var(--cream); border-color: var(--brown); }
+#geo-btn.active { background: var(--surface-hover); border-color: var(--brown); }
 
 #geo-panel {
   position: fixed; right: 12px; left: 12px;
@@ -833,6 +837,14 @@ body.theme-night .rel-node.shared { background: #322b20; }
 body.theme-night .rel-node.you    { background: #1f2a1f; }
 body.theme-night .gen-pill.selected { background: #2e1d1d; }
 body.theme-night .rr-picker-badge.linked { color: #8fc08f; }
+body.theme-night #display-btn,
+body.theme-night #geo-btn,
+body.theme-night #extent-btn,
+body.theme-night #basemap-btn,
+body.theme-night #locate-btn {
+  border-color: #6e6354;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.55);
+}
 body.theme-night .att-delete:hover  { background: #2e1d1d; }
 body.theme-night .ped-box.clickable:hover rect { fill: #322b20; }
 body.theme-night .grave-tooltip {
